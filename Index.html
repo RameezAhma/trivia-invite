@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Trivia Game</title>
+    <style>
+        body {
+            background-color: #1a1a2e; color: white; font-family: Arial, sans-serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center;
+        }
+        .container { background-color: #16213e; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); max-width: 400px; width: 90%; }
+        h2 { color: #0f3460; color: #e94560; }
+        .room-code { font-size: 24px; font-weight: bold; background: #0f3460; padding: 10px; border-radius: 8px; letter-spacing: 2px; margin: 20px 0; display: inline-block; }
+        p { line-height: 1.5; color: #a9a9a9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Opening Game...</h2>
+        <p>You are joining a Trivia Game room. If the game does not open automatically, please copy the Room ID below and paste it in the game.</p>
+        
+        <div id="roomCodeDisplay" class="room-code">Loading...</div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            // 1. Get the '?room=' parameter from the web URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const roomId = urlParams.get('room');
+
+            const displayElement = document.getElementById("roomCodeDisplay");
+
+            if (roomId) {
+                // Show the code on screen as a fallback
+                displayElement.innerText = roomId;
+
+                // 2. Format the Native App Deep Link (e.g., triviagame://join?room=1234)
+                const appDeepLink = "triviagame://join?room=" + encodeURIComponent(roomId);
+
+                // 3. Attempt to automatically open the game!
+                window.location.replace(appDeepLink);
+            } else {
+                displayElement.innerText = "Invalid Link";
+                displayElement.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
